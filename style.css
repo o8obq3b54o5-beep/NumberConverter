@@ -40,7 +40,7 @@ input:focus { border-color: #ff9500; box-shadow: 0 0 0 3px rgba(255, 149, 0, .2)
 .binary-input-wrapper input { position: relative; z-index: 2; background: #2c2c2e; color: #ffffff; }
 .binary-display { display: none; position: absolute; inset: 0; z-index: 3; padding: 13px 14px; border: 1px solid #48484a; border-radius: 10px; background: #2c2c2e; font-size: 1.05rem; letter-spacing: .02em; white-space: pre; pointer-events: none; }
 .binary-input-wrapper:not(:focus-within) .binary-display.has-value { display: none; }
-.copy-button, .clear-button { border: 0; border-radius: 10px; padding: 0 16px; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.copy-button, .clear-button { border: 0; border-radius: 10px; padding: 0 16px; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
 .copy-button { background: #ff9500; color: #000000; }
 .copy-button:hover { background: #ffad33; }
 .error-message { min-height: 21px; margin: 5px 0 0; color: #ff453a; font-size: .86rem; }
@@ -51,7 +51,7 @@ input:focus { border-color: #ff9500; box-shadow: 0 0 0 3px rgba(255, 149, 0, .2)
 .status-message { margin: 0; color: #ff9500; font-size: .9rem; }
 
 .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px; }
-.keypad-key { min-height: 54px; border: 0; border-radius: 12px; background: #333336; color: #fff; font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+.keypad-key { min-height: 54px; border: 0; border-radius: 12px; background: #333336; color: #fff; font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
 .keypad-key:hover { background: #48484a; }
 .keypad-key:active { background: #ff9500; color: #000; }
 .keypad-key:disabled { opacity: .25; cursor: not-allowed; }

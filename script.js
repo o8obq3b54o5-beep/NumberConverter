@@ -125,14 +125,6 @@ backspaceKey.addEventListener('click', () => {
   input.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
-const clearKey = document.getElementById('clear-key');
-clearKey.addEventListener('mousedown', event => event.preventDefault());
-clearKey.addEventListener('click', () => {
-  if (!activeField) activeField = 'binary';
-  fields[activeField].value = '';
-  fields[activeField].dispatchEvent(new Event('input', { bubbles: true }));
-});
-
 activeField = 'binary';
 updateKeypad();
 

@@ -7,6 +7,7 @@ const binaryDisplay = document.getElementById('binary-display');
 
 const bases = { binary: 2, decimal: 10, hexadecimal: 16 };
 let activeField = null;
+const keypadKeys = document.querySelectorAll('[data-key]');
 
 function setError(name, message) {
   fields[name].classList.toggle('has-error', Boolean(message));
@@ -83,10 +84,57 @@ Object.keys(fields).forEach(name => {
     activeField = name;
     updateFields(name);
   });
-  fields[name].addEventListener('focus', () => { activeField = name; });
+  fields[name].addEventListener('focus', () => { activeField = name; updateKeypad(); });
 });
 
 fields.binary.addEventListener('blur', updateBinaryDisplay);
+
+function updateKeypad() {
+  const allowed = activeField === 'binary' ? '01' : activeField === 'decimal' ? '0123456789' : '0123456789ABCDEF';
+  keypadKeys.forEach(button => {
+    button.disabled = !allowed.includes(button.dataset.key);
+  });
+}
+
+function insertKey(value) {
+  if (!activeField) activeField = 'binary';
+  const input = fields[activeField];
+  const start = input.selectionStart ?? input.value.length;
+  const end = input.selectionEnd ?? input.value.length;
+  input.value = input.value.slice(0, start) + value + input.value.slice(end);
+  input.setSelectionRange(start + 1, start + 1);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+keypadKeys.forEach(button => {
+  button.addEventListener('mousedown', event => event.preventDefault());
+  button.addEventListener('click', () => insertKey(button.dataset.key));
+});
+
+const backspaceKey = document.getElementById('backspace-key');
+backspaceKey.addEventListener('mousedown', event => event.preventDefault());
+backspaceKey.addEventListener('click', () => {
+  if (!activeField) activeField = 'binary';
+  const input = fields[activeField];
+  const start = input.selectionStart ?? input.value.length;
+  const end = input.selectionEnd ?? input.value.length;
+  if (start === 0 && end === 0) return;
+  const deleteStart = start === end ? start - 1 : start;
+  input.value = input.value.slice(0, deleteStart) + input.value.slice(end);
+  input.setSelectionRange(deleteStart, deleteStart);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+});
+
+const clearKey = document.getElementById('clear-key');
+clearKey.addEventListener('mousedown', event => event.preventDefault());
+clearKey.addEventListener('click', () => {
+  if (!activeField) activeField = 'binary';
+  fields[activeField].value = '';
+  fields[activeField].dispatchEvent(new Event('input', { bubbles: true }));
+});
+
+activeField = 'binary';
+updateKeypad();
 
 document.querySelectorAll('[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {

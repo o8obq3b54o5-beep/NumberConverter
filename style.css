@@ -50,6 +50,19 @@ input:focus { border-color: #ff9500; box-shadow: 0 0 0 3px rgba(255, 149, 0, .2)
 .clear-button:hover { background: #ffad33; }
 .status-message { margin: 0; color: #ff9500; font-size: .9rem; }
 
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px; }
+.keypad-key { min-height: 54px; border: 0; border-radius: 12px; background: #333336; color: #fff; font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+.keypad-key:hover { background: #48484a; }
+.keypad-key:active { background: #ff9500; color: #000; }
+.keypad-key:disabled { opacity: .25; cursor: not-allowed; }
+.keypad-action { background: #ff9500; color: #000; }
+.keypad-action:hover { background: #ffad33; }
+
+@media (max-width: 480px) {
+  .keypad { gap: 8px; margin-top: 22px; }
+  .keypad-key { min-height: 50px; }
+}
+
 @media (max-width: 480px) {
   .app-shell { padding: 12px; }
   .converter-card { border-radius: 16px; padding: 24px 18px; }

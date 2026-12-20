@@ -20,7 +20,7 @@
           <label for="binary">Binary <span>(Base 2)</span></label>
           <div class="input-row">
             <div class="binary-input-wrapper">
-              <input id="binary" type="text" inputmode="numeric" autocomplete="off" placeholder="例：00000010" aria-describedby="binary-error">
+              <input id="binary" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 00000010" aria-describedby="binary-error">
               <div id="binary-display" class="binary-display" aria-hidden="true"></div>
             </div>
             <button class="copy-button" type="button" data-copy="binary">Copy</button>
@@ -50,6 +50,27 @@
       <div class="actions">
         <button class="clear-button" id="clear-all" type="button">Clear All</button>
         <p class="status-message" id="status-message" aria-live="polite"></p>
+      </div>
+
+      <div class="keypad" aria-label="Number keypad">
+        <button class="keypad-key" data-key="1">1</button>
+        <button class="keypad-key" data-key="2">2</button>
+        <button class="keypad-key" data-key="3">3</button>
+        <button class="keypad-key" data-key="4">4</button>
+        <button class="keypad-key" data-key="5">5</button>
+        <button class="keypad-key" data-key="6">6</button>
+        <button class="keypad-key" data-key="7">7</button>
+        <button class="keypad-key" data-key="8">8</button>
+        <button class="keypad-key" data-key="9">9</button>
+        <button class="keypad-key hex-key" data-key="A">A</button>
+        <button class="keypad-key hex-key" data-key="B">B</button>
+        <button class="keypad-key hex-key" data-key="C">C</button>
+        <button class="keypad-key hex-key" data-key="D">D</button>
+        <button class="keypad-key hex-key" data-key="E">E</button>
+        <button class="keypad-key hex-key" data-key="F">F</button>
+        <button class="keypad-key" data-key="0">0</button>
+        <button class="keypad-key keypad-action" id="backspace-key">⌫</button>
+        <button class="keypad-key keypad-action" id="clear-key">C</button>
       </div>
     </section>
   </main>

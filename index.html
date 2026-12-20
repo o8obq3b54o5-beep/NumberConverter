@@ -20,7 +20,7 @@
           <label for="binary">Binary <span>(Base 2)</span></label>
           <div class="input-row">
             <div class="binary-input-wrapper">
-              <input id="binary" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 00000010" aria-describedby="binary-error">
+              <input id="binary" type="text" inputmode="none" autocomplete="off" readonly placeholder="e.g. 00000010" aria-describedby="binary-error">
               <div id="binary-display" class="binary-display" aria-hidden="true"></div>
             </div>
             <button class="copy-button" type="button" data-copy="binary">Copy</button>
@@ -31,7 +31,7 @@
         <div class="field-group">
           <label for="decimal">Decimal <span>(Base 10)</span></label>
           <div class="input-row">
-            <input id="decimal" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 42" aria-describedby="decimal-error">
+            <input id="decimal" type="text" inputmode="none" autocomplete="off" readonly placeholder="e.g. 42" aria-describedby="decimal-error">
             <button class="copy-button" type="button" data-copy="decimal">Copy</button>
           </div>
           <p class="error-message" id="decimal-error" role="alert"></p>
@@ -40,7 +40,7 @@
         <div class="field-group">
           <label for="hexadecimal">Hexadecimal <span>(Base 16)</span></label>
           <div class="input-row">
-            <input id="hexadecimal" type="text" autocomplete="off" placeholder="e.g. 2A" aria-describedby="hexadecimal-error">
+            <input id="hexadecimal" type="text" inputmode="none" autocomplete="off" readonly placeholder="e.g. 2A" aria-describedby="hexadecimal-error">
             <button class="copy-button" type="button" data-copy="hexadecimal">Copy</button>
           </div>
           <p class="error-message" id="hexadecimal-error" role="alert"></p>

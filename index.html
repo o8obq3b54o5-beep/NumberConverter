@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NumberConverter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="converter-card" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">Offline number tool</p>
+        <h1 id="page-title">NumberConverter</h1>
+        <p class="subtitle">Convert values between binary, decimal, and hexadecimal.</p>
+      </div>
+
+      <div class="fields" id="converter-fields">
+        <div class="field-group">
+          <label for="binary">Binary <span>(Base 2)</span></label>
+          <div class="input-row">
+            <div class="binary-input-wrapper">
+              <input id="binary" type="text" inputmode="numeric" autocomplete="off" placeholder="例：00000010" aria-describedby="binary-error">
+              <div id="binary-display" class="binary-display" aria-hidden="true"></div>
+            </div>
+            <button class="copy-button" type="button" data-copy="binary">Copy</button>
+          </div>
+          <p class="error-message" id="binary-error" role="alert"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="decimal">Decimal <span>(Base 10)</span></label>
+          <div class="input-row">
+            <input id="decimal" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 42" aria-describedby="decimal-error">
+            <button class="copy-button" type="button" data-copy="decimal">Copy</button>
+          </div>
+          <p class="error-message" id="decimal-error" role="alert"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="hexadecimal">Hexadecimal <span>(Base 16)</span></label>
+          <div class="input-row">
+            <input id="hexadecimal" type="text" autocomplete="off" placeholder="e.g. 2A" aria-describedby="hexadecimal-error">
+            <button class="copy-button" type="button" data-copy="hexadecimal">Copy</button>
+          </div>
+          <p class="error-message" id="hexadecimal-error" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="clear-button" id="clear-all" type="button">Clear All</button>
+        <p class="status-message" id="status-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
